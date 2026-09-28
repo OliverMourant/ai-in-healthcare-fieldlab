@@ -1,0 +1,26 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install ruff nbformat
+      - name: Lint Python
+        run: ruff check src/ scripts/ --exit-zero
+      - name: Validate notebooks parse
+        run: |
+          python - <<'EOF'
+          import glob, nbformat
+          for f in glob.glob("notebooks/*.ipynb"):
+              nbformat.read(f, as_version=4)
+              print(f, "OK")
+          EOF

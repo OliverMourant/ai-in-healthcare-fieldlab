@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+jupyter
+notebook
+pillow
+opencv-python-headless
+tqdm
+torch
+torchvision
+albumentations
