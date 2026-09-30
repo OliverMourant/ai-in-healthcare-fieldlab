@@ -2,22 +2,15 @@
 
 Team project for the Nova SBE Business Analytics Field Lab (Sept–Dec 2026), supervised by Prof. Yufei Shen. Five team members, one shared dataset, one shared outcome, five distinct analysis/modelling roles.
 
-## Start here if you're picking this project up (including a new Cowork/Claude session)
-
-**Read `PROGRESS.md` in this folder first**, before doing anything else. It's a dated log of what's been done, what's still open, and where things currently stand, kept up to date at the end of every work session. It is **not** committed to GitHub (it's in `.gitignore`, it's a local working log, not a deliverable), so it only exists on this machine, meaning it's the one place that stays continuous across different chat sessions even though each one starts with no memory of the others.
-
-If you're a Claude/Cowork session reading this: open and read `PROGRESS.md` before suggesting next steps or re-deriving context the user has already established.
-
 ## Repo structure
 
 ```
 .
-├── PROGRESS.md         # dated work log — read this first, not committed to git
 ├── data/
 │   ├── raw/            # original, untouched data (never edit these files) — gitignored
 │   └── processed/      # cleaned/engineered data ready for modelling — gitignored
 ├── notebooks/
-│   └── 01_eda.ipynb    # exploratory data analysis (placeholder — real EDA is happening in a Kaggle notebook, see PROGRESS.md)
+│   └── 01_eda.ipynb    # exploratory data analysis
 ├── src/                # reusable Python code (data loading, preprocessing, models)
 ├── reports/            # figures, exported EDA summaries, writeups
 ├── presentation/       # final video/slides deliverable
@@ -44,9 +37,9 @@ Drop the dataset into `data/raw/` (see `data/raw/README.md` for the expected lay
 
 | Member | Role |
 |---|---|
-| Oliver | |
+| Oliver | GitHub/repo setup, EDA, CNN compute troubleshooting |
 | … | … |
 
 ## Status
 
-Topic and dataset are confirmed with Professor Shen: RSNA 2019 Brain CT Haemorrhage detection, on Kaggle. Full current status, including exactly where the EDA and compute pilot stand, lives in `PROGRESS.md`, not here, so this file doesn't go stale.
+See the team's shared proposal docs for the current topic/dataset decision. Update this section once finalised.
