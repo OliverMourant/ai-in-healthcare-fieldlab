@@ -35,7 +35,7 @@ Drop the dataset into `data/raw/` (see `data/raw/README.md` for the expected lay
 
 | Member | Role |
 |---|---|
-| Oliver | GitHub/repo setup, EDA, CNN compute troubleshooting |
+| Oliver | |
 | … | … |
 
 ## Status
