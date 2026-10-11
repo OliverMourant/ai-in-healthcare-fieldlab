@@ -10,8 +10,9 @@ Team project for the Nova SBE Business Analytics Field Lab (Sept–Dec 2026), su
 │   ├── raw/            # original, untouched data (never edit these files) — gitignored
 │   └── processed/      # cleaned/engineered data ready for modelling — gitignored
 ├── notebooks/
-│   └── 01_eda.ipynb    # exploratory data analysis
-├── src/                # reusable Python code (data loading, preprocessing, models)
+│   ├── 01_eda.ipynb                 # exploratory data analysis
+│   ├── 02_data_preparation.ipynb    # exam sample, patient-level split, CT images, CQ500
+│   └── 03_train_and_evaluate.ipynb  # detection model, exam-level flag, results
 ├── reports/            # figures, exported EDA summaries, writeups
 ├── presentation/       # final video/slides deliverable
 ├── .github/workflows/  # basic CI (lint/notebook-execution check)
@@ -32,6 +33,17 @@ pip install -r requirements.txt
 ```
 
 Drop the dataset into `data/raw/` (see `data/raw/README.md` for the expected layout), then open `notebooks/01_eda.ipynb`.
+
+## Detection model (SRQ1)
+
+Two notebooks, run on Kaggle in order; all settings are in the first code cell of each.
+
+| Notebook | Kaggle session | What it does | Main outputs |
+|---|---|---|---|
+| `02_data_preparation.ipynb` | CPU | Exam labels; 6,000-exam sample split 70/15/15 by patient; each slice converted to a 256 x 256 image with brain, subdural and bone windows; leakage checks; CQ500 prepared the same way | images and tables in `/kaggle/working/prepared`, `summary.json` with sizes and times |
+| `03_train_and_evaluate.ipynb` | GPU T4 x2, input = output of 02 | ResNet-50 slice classifier; exam score = mean of the k highest slice scores; yes/no flag with thresholds fixed on validation; on the RSNA test set and CQ500: AUROC, sensitivity and specificity with patient-level bootstrap intervals; PPV, NPV and share flagged, also at 5 to 15% prevalence | result tables, ROC figure, `exam_predictions_*.csv` and `operating_points.csv` for the LLM comparison and the simulation, `summary.json` with compute times |
+
+Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use). CQ500: Chilamkurthy et al. 2018.
 
 ## Team roles
 
