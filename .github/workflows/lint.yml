@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: pip install ruff nbformat
       - name: Lint Python
-        run: ruff check src/ scripts/ --exit-zero
+        run: ruff check notebooks/ --exit-zero
       - name: Validate notebooks parse
         run: |
           python - <<'EOF'
