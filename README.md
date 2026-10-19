@@ -1,18 +1,22 @@
-# AI in Healthcare — Field Lab Thesis (Nova SBE)
+# AI in Healthcare: Field Lab Thesis (Nova SBE)
 
-Team project for the Nova SBE Business Analytics Field Lab (Sept–Dec 2026), supervised by Prof. Yufei Shen. Five team members, one shared dataset, one shared outcome, five distinct analysis/modelling roles.
+Team project for the Nova SBE Business Analytics Field Lab (September to December 2026), supervised by Prof. Yufei Shen. Five team members, one shared dataset, one shared outcome, five distinct analysis/modelling roles.
 
 ## Repo structure
 
 ```
 .
 ├── data/
-│   ├── raw/            # original, untouched data (never edit these files) — gitignored
-│   └── processed/      # cleaned/engineered data ready for modelling — gitignored
+│   ├── raw/            # original, untouched data (never edit these files), gitignored
+│   └── processed/      # cleaned/engineered data ready for modelling, gitignored
 ├── notebooks/
 │   ├── 01_eda.ipynb                 # exploratory data analysis
 │   ├── 02_data_preparation.ipynb    # exam sample, patient-level split, CT images, CQ500
-│   └── 03_train_and_evaluate.ipynb  # detection model, exam-level flag, results
+│   ├── 03_train_and_evaluate.ipynb  # detection model, exam-level flag, results
+│   ├── 04_simple_baseline.ipynb     # blood-density baseline against the CNN
+│   ├── 05_explainability.ipynb      # Grad-CAM heat maps, pointing game on CQ500
+│   ├── 06_llm_benchmark.ipynb       # commercial multimodal LLMs on the same exams
+│   └── 07_queue_simulation.ipynb    # reading-queue simulation and cost-benefit
 ├── reports/            # figures, exported EDA summaries, writeups
 ├── presentation/       # final video/slides deliverable
 ├── .github/workflows/  # basic CI (lint/notebook-execution check)
@@ -21,7 +25,7 @@ Team project for the Nova SBE Business Analytics Field Lab (Sept–Dec 2026), su
 └── .gitignore
 ```
 
-Raw and processed data are **not** committed to GitHub (see `.gitignore`) — the dataset is too large and, depending on the source (e.g. NACC, PhysioNet), may carry a Data Use Agreement that forbids redistribution. Each teammate keeps a local copy in `data/raw/` and the repo only tracks code + outputs.
+Raw and processed data are **not** committed to GitHub (see `.gitignore`): the dataset is too large and, depending on the source (e.g. NACC, PhysioNet), may carry a Data Use Agreement that forbids redistribution. Each teammate keeps a local copy in `data/raw/` and the repo only tracks code + outputs.
 
 ## Getting started
 
@@ -34,16 +38,20 @@ pip install -r requirements.txt
 
 Drop the dataset into `data/raw/` (see `data/raw/README.md` for the expected layout), then open `notebooks/01_eda.ipynb`.
 
-## Detection model (SRQ1)
+## Analysis notebooks
 
-Two notebooks, run on Kaggle in order; all settings are in the first code cell of each.
+Run in order; all settings are in the code cell that starts with `# Settings`. On Kaggle, add the output of each earlier notebook a notebook reads as an input (Add Input, Notebook Output).
 
 | Notebook | Kaggle session | What it does | Main outputs |
 |---|---|---|---|
 | `02_data_preparation.ipynb` | CPU | Exam labels; 6,000-exam sample split 70/15/15 by patient; each slice converted to a 256 x 256 image with brain, subdural and bone windows; leakage checks; CQ500 prepared the same way | images and tables in `/kaggle/working/prepared`, `summary.json` with sizes and times |
 | `03_train_and_evaluate.ipynb` | GPU T4 x2, input = output of 02 | ResNet-50 slice classifier; exam score = mean of the k highest slice scores; yes/no flag with thresholds fixed on validation; on the RSNA test set and CQ500: AUROC, sensitivity and specificity with patient-level bootstrap intervals; PPV, NPV and share flagged, also at 5 to 15% prevalence | result tables, ROC figure, `exam_predictions_*.csv` and `operating_points.csv` for the LLM comparison and the simulation, `summary.json` with compute times |
+| `04_simple_baseline.ipynb` | CPU, inputs = outputs of 02 and 03 | SRQ1 baseline: share of brain pixels with the density of fresh blood per slice, two exam features, logistic regression on the training exams; same threshold rule, results and prevalence figures as 03; comparison with the CNN on the same exams | `baseline_operating_points.csv`, `exam_predictions_baseline_*.csv`, `comparison_with_cnn.csv`, `summary.json` |
+| `05_explainability.ipynb` | GPU T4 (CPU works, slower), inputs = outputs of 02 and 03, optionally the BHX boxes (PhysioNet) | Grad-CAM heat maps for true positives, false negatives and false positives on test and CQ500; with BHX, share of slices where the heat map peak falls inside a radiologist's box | `gradcam_test.png`, `gradcam_cq500.png`, `pointing_game.csv`, `summary.json` |
+| `06_llm_benchmark.ipynb` | laptop (no GPU), inputs = downloaded outputs of 02 and 03; API keys in `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` | SRQ2: Claude, GPT and Gemini on a seeded sample of test exams (one 12-slice image per exam), zero-shot and few-shot, three runs; accuracy, stability, calibration, McNemar test against the CNN, cost per exam | `llm_answers.csv`, `llm_exam_predictions.csv`, `llm_operating_points.csv`, `summary.json` |
+| `07_queue_simulation.ipynb` | CPU, inputs = outputs of 03 and 04 (optionally 06) | SRQ3: SimPy simulation of the emergency head CT reading queue, first come first served against flag-first for each model and two literature reference tools; scenario grid over volume, staffing and prevalence; Erlang C check; minutes gained and lost per 1,000 scans | `scenario_results.csv`, `cost_benefit.csv`, `parameters.csv` with sources, figures, `summary.json` |
 
-Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use). CQ500: Chilamkurthy et al. 2018.
+Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use). CQ500: Chilamkurthy et al. 2018. BHX: Reis et al. 2020, PhysioNet (CC BY-SA 4.0).
 
 ## Team roles
 

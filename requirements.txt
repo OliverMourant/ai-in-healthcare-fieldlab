@@ -13,3 +13,8 @@ torchvision
 albumentations
 pydicom
 timm
+scipy
+simpy
+anthropic
+openai
+google-genai
