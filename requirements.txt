@@ -18,3 +18,5 @@ simpy
 anthropic
 openai
 google-genai
+pylibjpeg
+pylibjpeg-libjpeg
