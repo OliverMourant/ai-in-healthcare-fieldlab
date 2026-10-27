@@ -53,6 +53,14 @@ Run in order; all settings are in the code cell that starts with `# Settings`. O
 
 Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use). CQ500: Chilamkurthy et al. 2018. BHX: Reis et al. 2020, PhysioNet (CC BY-SA 4.0).
 
+## How to reproduce the results
+
+1. **Kaggle account.** Verify the phone number (needed for GPU and Internet) and accept the rules of the RSNA Intracranial Hemorrhage Detection competition, otherwise its data cannot be added to a notebook.
+2. **Data.** The RSNA data come from the competition. CQ500 is the team's private Kaggle dataset: `reads.csv` at the top and the scans as uncompressed tar archives (`cq500_part_aa.tardata` and on) holding one zip per scan; notebook 02 reads them in place. BHX is `2_Extrapolation_to_All_Series.csv` from PhysioNet (version 1.1), uploaded as a private dataset (optional, used by 05).
+3. **Run in order**, each with Save Version, Save & Run All, and each earlier output added as an input (Add Input, Notebook Output): 02 (CPU), 03 (GPU T4 x2), 04 (CPU), 05 (GPU T4), 07 (CPU). Notebook 06 runs on a laptop with the outputs of 02 and 03 downloaded and the three API keys set as environment variables.
+4. **Nothing to change in the code.** Each notebook finds its inputs by file name, keeps its settings in the cell that starts with `# Settings`, and writes `summary.json` with the minutes it used. Every modelling choice (epoch, k, thresholds, calibration) is made on the validation set; the test set and CQ500 are only reported.
+5. **Keep everything private.** The RSNA and CQ500 terms do not allow redistributing the data, and the outputs contain images.
+
 ## Team roles
 
 | Member | Role |
