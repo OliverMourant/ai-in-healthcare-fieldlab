@@ -13,10 +13,9 @@ torchvision
 albumentations
 pydicom
 timm
+transformers
+accelerate
 scipy
 simpy
-anthropic
-openai
-google-genai
 pylibjpeg
 pylibjpeg-libjpeg
