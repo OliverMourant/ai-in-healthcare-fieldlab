@@ -19,7 +19,8 @@ Team project for the Nova SBE Business Analytics Field Lab (September to Decembe
 │   └── 07_queue_simulation.ipynb    # reading-queue simulation and cost-benefit
 ├── reports/            # figures, exported EDA summaries, writeups
 ├── presentation/       # final video/slides deliverable
-├── .github/workflows/  # basic CI (lint/notebook-execution check)
+├── tests/              # notebooks 02 to 07 run on synthetic data (see Tests)
+├── .github/workflows/  # lint and the notebook test on every push and pull request
 ├── LICENSE
 ├── requirements.txt
 └── .gitignore
@@ -60,6 +61,17 @@ Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 20
 3. **Run in order**, each with Save Version, Save & Run All, and each earlier output added as an input (Add Input, Notebook Output): 02 (CPU), 03 (GPU T4 x2), 04 (CPU), 05 (GPU T4), 06 (GPU T4 x2, with the model Gemma 4 added as an input), 07 (CPU).
 4. **Nothing to change in the code.** Each notebook finds its inputs by file name, keeps its settings in the cell that starts with `# Settings`, and writes `summary.json` with the minutes it used. Every modelling choice (epoch, k, thresholds, calibration) is made on the validation set; the test set and CQ500 are only reported.
 5. **Keep everything private.** The RSNA and CQ500 terms do not allow redistributing the data, and the outputs contain images.
+
+## Tests
+
+`tests/smoke_test.py` runs notebooks 02 to 07 on a small synthetic data set (`tests/make_synthetic.py`) with a tiny model, one epoch and a stub instead of the LLM. It checks that every cell runs, not the results. GitHub runs it on every push and pull request (`.github/workflows/lint.yml`, job `notebooks`, about 15 minutes); a red cross on a pull request means a notebook fails. To run it locally:
+
+```bash
+pip install -r requirements.txt nbconvert ipykernel
+python tests/smoke_test.py
+```
+
+A new setting or notebook only needs a line in the smoke test if the default values do not exercise it (for example a switch that is off by default).
 
 ## Team roles
 
