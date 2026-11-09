@@ -182,7 +182,7 @@ def make_cq500(root: Path, bhx: Path, n=16):
                         boxes.append({"SOPInstanceUID": sop, "SeriesInstanceUID": suid, "StudyInstanceUID": study,
                                       "data": str({"x": 50 - side / 2, "y": 50 - side / 2, "width": side, "height": side}),
                                       "labelName": "Chronic" if i % 4 == 0 else "Intraparenchymal",
-                                      "labelType": "handDrawn" if th == 5.0 else "extrapolated"})
+                                      "labelType": "handDrawn" if th == 5.0 else "selectedThinSlices"})  # values of the real file
         data = b"not a zip" if i == 13 else buffer.getvalue()  # broken, as the real CQ500-CT-120
         apple = tarfile.TarInfo(f"._{name}.zipdata")  # 120-byte macOS metadata file before each zip, as in the real copy
         apple.size = 120
