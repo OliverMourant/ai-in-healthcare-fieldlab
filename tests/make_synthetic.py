@@ -1,8 +1,9 @@
 """Synthetic RSNA-like and CQ500-like DICOM data for the notebook tests (tests/smoke_test.py).
 
 CQ500 is written like the team's Kaggle copy: reads.csv at the top, the scans as uncompressed tar
-archives (*.tardata) holding one zip per scan (CQ500-CT-<n>.zipdata); one zip is broken (CT-13) and
-one lists a file twice (CT-12).
+archives (*.tardata) holding one zip per scan (CQ500-CT-<n>.zipdata); one zip is broken (CT-13), one
+lists a file twice (CT-12), and two have no usable series: only post-contrast (CT-7, as the real
+CQ500-CT-336) and only head and neck (CT-9, as the real CQ500-CT-6).
 """
 import io
 import sys
@@ -138,7 +139,7 @@ def make_rsna(root: Path, n_patients=150):
     print("rsna slices", idx + 1)
 
 
-def make_cq500(root: Path, bhx: Path, n=14):
+def make_cq500(root: Path, bhx: Path, n=16):
     root.mkdir(parents=True, exist_ok=True)
     reads, boxes = [], []
     archives = [tarfile.open(root / f"cq500_part_a{c}.tardata", "w") for c in "ab"]  # noqa: SIM115 (uncompressed tar, closed below)
@@ -157,6 +158,10 @@ def make_cq500(root: Path, bhx: Path, n=14):
         series_list = [("CT PLAIN THIN", 0.625, 60), ("CT 5mm", 5.0, 24), ("CT BONE", 5.0, 24)]
         if i == 5:
             series_list = [("CT PLAIN THIN", 0.625, 60)]
+        if i == 7:
+            series_list = [("POST CONTRAST", 5.0, 24)]
+        if i == 9:
+            series_list = [("CT 5mm", 5.0, 64)]  # 315 mm: head and neck
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as scan:
             for desc, th, ns in series_list:
