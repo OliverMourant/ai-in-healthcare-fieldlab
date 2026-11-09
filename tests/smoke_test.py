@@ -4,7 +4,8 @@ Generates small RSNA-like and CQ500-like DICOM sets and a BHX-like box file in a
 folder (tests/make_synthetic.py), then executes the notebooks in order with a cell of overrides
 inserted after each '# Settings' cell (paths, a tiny ResNet-18, one epoch, few bootstrap samples,
 threads instead of processes so it also runs on Windows). The test passes when every notebook runs
-to the end; it checks that the code works, not the numbers, which come from the Kaggle runs.
+to the end; it checks that the code works, not the numbers, which come from the Kaggle runs. One
+check on 02: every CQ500 exam is either prepared or listed as skipped with its reason.
 
 - 03 and 04 also run once with their optional switches on (2.5D input and test-time augmentation;
   the brain mask settings), when the notebook has them.
@@ -20,6 +21,7 @@ Run from the repository root:  python tests/smoke_test.py
 To iterate on a later notebook:  python tests/smoke_test.py <kept folder> <first notebook number, e.g. 05>
 """
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -31,6 +33,7 @@ from nbconvert.preprocessors import ExecutePreprocessor
 from nbformat.v4 import new_code_cell
 
 REPO = Path(__file__).resolve().parents[1]
+CQ500_EXAMS = 16  # written by make_synthetic.py
 
 STUB_MODEL = '''
 import itertools
@@ -112,6 +115,11 @@ CQ500_DIR = Path(r"{(tmp / 'synth' / 'cq500').as_posix()}")
 OUT = Path(r"{prepared}")""",
         tmp,
     )
+    if FIRST == "02":
+        summary = json.loads((tmp / "prepared" / "summary.json").read_text())
+        skipped = summary["cq500_exams_skipped"]
+        print("  CQ500 skipped:", skipped)
+        assert summary["cq500_exams"] + len(skipped) == CQ500_EXAMS, "a CQ500 exam is missing without a reason"
     detection = f"""BACKBONE = "resnet18"
 PRETRAINED = False
 EPOCHS = 1
