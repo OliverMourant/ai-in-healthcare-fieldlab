@@ -154,6 +154,7 @@ def make_cq500(root: Path, bhx: Path, n=16):
                 if r == 3 and i == 2:
                     v = 0  # disagreement
                 row[f"R{r}:{f}"] = v
+            row[f"R{r}:ChronicBleed"] = int(positive and i % 4 == 0)  # the readers' chronic-bleed answer, as in reads.csv
         reads.append(row)
         series_list = [("CT PLAIN THIN", 0.625, 60), ("CT 5mm", 5.0, 24), ("CT BONE", 5.0, 24)]
         if i == 5:
