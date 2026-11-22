@@ -1,0 +1,50 @@
+{
+  "k": 2,
+  "main_rule": "sensitivity 90%",
+  "thresholds": {
+    "sensitivity 90%": 0.6607683897018433,
+    "sensitivity 95%": 0.4988853633403778,
+    "specificity 90%": 0.31786060333251953,
+    "specificity 95%": 0.5938835740089417
+  },
+  "calibration": {
+    "platt_intercept": -0.5406225979980841,
+    "platt_slope": 1.2348870336540319,
+    "validation_prevalence": 0.4064587973273942,
+    "yes_from_probability": 0.5702084442496859,
+    "yes_from_probability_at_10%": 0.17713225120445247
+  },
+  "cq500_post_hoc": {
+    "from RSNA validation": {
+      "threshold": 0.6607683897018433,
+      "sensitivity": 0.8341463414634146,
+      "specificity": 0.9222614840989399,
+      "ppv": 0.8860103626943006,
+      "npv": 0.8847457627118644,
+      "flagged": 0.39549180327868855
+    },
+    "set on CQ500 (post hoc)": {
+      "threshold": 0.4691913425922394,
+      "sensitivity": 0.9024390243902439,
+      "specificity": 0.8692579505300353,
+      "ppv": 0.8333333333333334,
+      "npv": 0.924812030075188,
+      "flagged": 0.45491803278688525
+    }
+  },
+  "compute": {
+    "gpu": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "training_slices": 144816,
+    "epochs": 5,
+    "best_epoch": 4,
+    "training_minutes": 74.9,
+    "minutes_per_epoch": 13.1,
+    "images_per_second": 193,
+    "peak_gpu_memory_gb": 2.3,
+    "seconds_per_exam": 0.175,
+    "session_minutes": 83.0
+  }
+}
