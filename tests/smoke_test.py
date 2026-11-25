@@ -13,7 +13,7 @@ check on 02: every CQ500 exam is either prepared or listed as skipped with its r
 - 05 runs once without and once with the BHX boxes.
 - 06 gets a stub model (no download) that returns JSON answers, one malformed answer and one failed
   call, and runs a second time to resume from the first. 06b gets the same stub, once.
-- 07 runs a small grid with few replications.
+- 07 runs a small grid with few replications, reading the outputs of 06 and 06b.
 
 GitHub runs this on every push and pull request (.github/workflows/lint.yml).
 Needs: pip install -r requirements.txt nbconvert ipykernel
@@ -234,7 +234,7 @@ OCCUPANCY = [0.5, 0.9]
 ERLANG_DAYS, ERLANG_REPLICATIONS = 40, 10
 CNN = Path(r"{model}")
 BASELINE = Path(r"{(tmp / 'baseline').as_posix()}")
-LLM = Path(r"{(tmp / 'llm').as_posix()}")
+LLMS = [Path(r"{(tmp / 'llm').as_posix()}"), Path(r"{(tmp / 'llm_qwen').as_posix()}")]
 OUT = Path(r"{(tmp / 'simulation').as_posix()}")""",
         tmp,
     )
