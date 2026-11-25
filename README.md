@@ -17,6 +17,7 @@ Team project for the Nova SBE Business Analytics Field Lab (September to Decembe
 │   ├── 04_simple_baseline.ipynb     # blood-density baseline against the CNN
 │   ├── 05_explainability.ipynb      # Grad-CAM heat maps, pointing game on CQ500
 │   ├── 06_llm_benchmark.ipynb       # an open multimodal LLM on the same exams
+│   ├── 06b_qwen_benchmark.ipynb     # a second open LLM, Qwen3-VL, on the same exams
 │   └── 07_queue_simulation.ipynb    # reading-queue simulation and cost-benefit
 ├── reports/            # figures, exported EDA summaries, writeups
 ├── presentation/       # final video/slides deliverable
@@ -52,6 +53,7 @@ Run in order; all settings are in the code cell that starts with `# Settings`. O
 | `04_simple_baseline.ipynb` | CPU, inputs = outputs of 02 and 03 | SRQ1 baseline: share of brain pixels with the density of fresh blood per slice, two exam features, logistic regression on the training exams; same threshold rule, results and prevalence figures as 03; comparison with the CNN on the same exams | `baseline_operating_points.csv`, `exam_predictions_baseline_*.csv`, `comparison_with_cnn.csv`, `false_positive_slices.png`, `false_negative_slices.png`, `summary.json` |
 | `05_explainability.ipynb` | GPU T4 (CPU works, slower), inputs = outputs of 02 and 03, optionally the BHX boxes (PhysioNet) | Grad-CAM heat maps for true positives, false negatives and false positives on test and CQ500; with BHX, share of slices where the heat map peak falls inside a radiologist's box | `gradcam_test.png`, `gradcam_cq500.png`, `pointing_game.csv`, `pointing_game_by_box_source.csv`, `pointing_game_by_type.csv`, `pointing_game_by_size.csv`, `summary.json` |
 | `06_llm_benchmark.ipynb` | GPU T4 x2, inputs = outputs of 02 and 03 and the model Gemma 4 | SRQ2: Gemma 4 E4B, an open-weight model, on the CQ500 exams of the CNN; one image of 12 slices per exam, zero-shot and few-shot, three runs; sensitivity, specificity, AUROC and calibration of the stated confidence against the CNN (McNemar), and the time per exam. A full run took 7.6 hours, within one Kaggle session. |
+| `06b_qwen_benchmark.ipynb` | GPU T4 x2, Internet on, inputs = outputs of 02 and 03 | SRQ2: notebook 06 with a second open-weight model, Qwen3-VL-8B-Instruct (downloaded from Hugging Face, revision `0c351dd`), on the same 483 CQ500 exams with the same prompt and measures; zero-shot only, one run per exam with greedy decoding. The run of 23 November 2026 took 5.6 hours (41 seconds per answer). | the files of 06, in `/kaggle/working/llm` |
 | `07_queue_simulation.ipynb` | CPU, inputs = outputs of 03 and 04 (optionally 06) | SRQ3: SimPy simulation of the emergency head CT reading queue, first come first served against flag-first for each model and two literature reference tools; scenario grid over volume, staffing and prevalence; Erlang C check; minutes gained and lost per 1,000 scans | `scenario_results.csv`, `cost_benefit.csv`, `parameters.csv` with sources, figures, `summary.json` |
 
 Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use). CQ500: Chilamkurthy et al. 2018. BHX: Reis et al. 2020, PhysioNet (CC BY-SA 4.0).
@@ -60,13 +62,13 @@ Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 20
 
 1. **Kaggle account.** Verify the phone number (needed for GPU and Internet) and accept the rules of the RSNA Intracranial Hemorrhage Detection competition, otherwise its data cannot be added to a notebook.
 2. **Data.** The RSNA data come from the competition. CQ500 is the team's private Kaggle dataset: `reads.csv` at the top and the scans as uncompressed tar archives (`cq500_part_aa.tardata` and on) holding one zip per scan; notebook 02 reads them in place. BHX is `2_Extrapolation_to_All_Series.csv` from PhysioNet (version 1.1), uploaded as a private dataset (optional, used by 05).
-3. **Run in order**, each with Save Version, Save & Run All, and each earlier output added as an input (Add Input, Notebook Output): 02 (CPU), 03 (GPU T4 x2), 03b (CPU), 04 (CPU), 05 (GPU T4), 06 (GPU T4 x2, with the model Gemma 4 added as an input), 07 (CPU).
+3. **Run in order**, each with Save Version, Save & Run All, and each earlier output added as an input (Add Input, Notebook Output): 02 (CPU), 03 (GPU T4 x2), 03b (CPU), 04 (CPU), 05 (GPU T4), 06 (GPU T4 x2, with the model Gemma 4 added as an input), 06b (GPU T4 x2, Internet on to download the model), 07 (CPU).
 4. **Nothing to change in the code.** Each notebook finds its inputs by file name, keeps its settings in the cell that starts with `# Settings`, and writes `summary.json` with the minutes it used. Every modelling choice (epoch, k, thresholds, calibration) is made on the validation set; the test set and CQ500 are only reported.
 5. **Keep everything private.** The RSNA and CQ500 terms do not allow redistributing the data, and the outputs contain images.
 
 ## Tests
 
-`tests/smoke_test.py` runs notebooks 02 to 07 on a small synthetic data set (`tests/make_synthetic.py`) with a tiny model, one epoch and a stub instead of the LLM. It checks that every cell runs, not the results. GitHub runs it on every push and pull request (`.github/workflows/lint.yml`, job `notebooks`, about 15 minutes); a red cross on a pull request means a notebook fails. To run it locally:
+`tests/smoke_test.py` runs notebooks 02 to 07 (with 03b and 06b) on a small synthetic data set (`tests/make_synthetic.py`) with a tiny model, one epoch and a stub instead of the LLM. It checks that every cell runs, not the results. GitHub runs it on every push and pull request (`.github/workflows/lint.yml`, job `notebooks`, about 15 minutes); a red cross on a pull request means a notebook fails. To run it locally:
 
 ```bash
 pip install -r requirements.txt nbconvert ipykernel

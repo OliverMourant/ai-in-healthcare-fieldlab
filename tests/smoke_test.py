@@ -12,7 +12,7 @@ check on 02: every CQ500 exam is either prepared or listed as skipped with its r
 - 03b runs when it exists.
 - 05 runs once without and once with the BHX boxes.
 - 06 gets a stub model (no download) that returns JSON answers, one malformed answer and one failed
-  call, and runs a second time to resume from the first.
+  call, and runs a second time to resume from the first. 06b gets the same stub, once.
 - 07 runs a small grid with few replications.
 
 GitHub runs this on every push and pull request (.github/workflows/lint.yml).
@@ -54,7 +54,7 @@ class _Inputs(dict):
 class AutoProcessor:
     @staticmethod
     def from_pretrained(folder):
-        assert Path(folder).name == MODELS[0]
+        assert Path(folder).name == Path(MODELS[0]).name  # a Kaggle model folder (06) or a Hugging Face id (06b)
         return AutoProcessor()
     def apply_chat_template(self, messages, **kwargs):
         kinds = [part["type"] for part in messages[0]["content"]]
@@ -211,6 +211,19 @@ OUT = Path(r"{(tmp / out).as_posix()}")"""
             tmp,
             f"06_llm_benchmark_{name}.ipynb",
         )
+    run(
+        "06b_qwen_benchmark.ipynb",
+        f"""N_EXAMS = 1000  # all synthetic exams
+N_BOOTSTRAP = 100
+EXAMPLE_TYPES, N_NEGATIVE_EXAMPLES = ["intraparenchymal"], 3  # synthetic CQ500 labels
+INPUT_ROOT = Path(r"{(tmp / 'fake_models').as_posix()}")
+RSNA = {rsna}
+CQ500 = {cq500}
+MODEL = Path(r"{model}")
+OUT = Path(r"{(tmp / 'llm_qwen').as_posix()}")"""
+        + STUB_MODEL,
+        tmp,
+    )
     run(
         "07_queue_simulation.ipynb",
         f"""EXAMS_PER_DAY = [86]
