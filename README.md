@@ -90,4 +90,4 @@ On 26 November 2026 (submission on 8 December 2026):
 
 - Every analysis notebook has a final Kaggle run behind the thesis results; the minutes and hardware of each are in `reports/cnn_compute_notes.md`.
 - Every notebook runs end to end on synthetic data on every push and pull request (`tests/smoke_test.py`).
-- Not yet on main: the histogram and gradient boosting switches of notebook 04 (branch `fernanda/04-brain-mask`). Their run of 19 November 2026 is the latest version of notebook 04 on Kaggle, so to reproduce 07 attach the earlier version of 04 with the default settings, the baseline reported in the thesis.
+- Not yet on main: the histogram and gradient boosting switches of notebook 04 (branch `fernanda/04-brain-mask`). Their run (version 14 of the Kaggle notebook `thesis-04-simple-baseline`) is the latest version of 04 on Kaggle, so to reproduce 07 attach version 12 of 04, the baseline reported in the thesis (version 13 gives the same prediction files).

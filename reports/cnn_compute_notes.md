@@ -15,4 +15,4 @@ Measured compute of the final Kaggle runs behind the thesis results, read from t
 
 **The CNN.** Training takes 72.1 of the 80.0 minutes of notebook 03. Once trained, the CNN reads one exam in 0.165 seconds on the same GPUs, including image loading, against 5.5 to 41.0 seconds per answer for the two LLMs on the CQ500 exams.
 
-**Another run.** The histogram and gradient boosting variant of notebook 04 (run of 19 November 2026, with the code of the branch `fernanda/04-brain-mask`, not yet on main, and its faster slice reading) took 9.8 minutes.
+**Other runs of notebook 04.** The baseline above is version 12 of the Kaggle notebook `thesis-04-simple-baseline`. With the code of the branch `fernanda/04-brain-mask` (not yet on main), which reads the slices faster, the same baseline took 10.4 minutes (version 13, identical prediction files), and its histogram and gradient boosting variant 9.8 minutes (version 14, the latest).
