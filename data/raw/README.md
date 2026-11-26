@@ -1,6 +1,6 @@
 # Expected raw data layout
 
-Update this once the team's dataset is finalised. Typical layout for an image-classification clinical dataset (e.g. ICH/CT):
+Update this once the team's dataset is finalized. Typical layout for an image-classification clinical dataset (e.g. ICH/CT):
 
 ```
 data/raw/

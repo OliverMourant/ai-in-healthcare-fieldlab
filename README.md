@@ -1,6 +1,6 @@
 # AI in Healthcare: Field Lab Thesis (Nova SBE)
 
-Team project for the Nova SBE Business Analytics Field Lab (September to December 2026), supervised by Prof. Yufei Shen. Five team members, one shared dataset, one shared outcome, five distinct analysis/modelling roles.
+Team project for the Nova SBE Business Analytics Field Lab (September to December 2026), supervised by Prof. Yufei Shen. Five team members, one shared dataset, one shared outcome, five distinct analysis/modeling roles.
 
 ## Repo structure
 
@@ -8,7 +8,7 @@ Team project for the Nova SBE Business Analytics Field Lab (September to Decembe
 .
 ├── data/
 │   ├── raw/            # original, untouched data (never edit these files), gitignored
-│   └── processed/      # cleaned/engineered data ready for modelling, gitignored
+│   └── processed/      # cleaned/engineered data ready for modeling, gitignored
 ├── notebooks/
 │   ├── 01_eda.ipynb                 # exploratory data analysis
 │   ├── 02_data_preparation.ipynb    # exam sample, patient-level split, CT images, CQ500
@@ -63,7 +63,7 @@ Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 20
 1. **Kaggle account.** Verify the phone number (needed for GPU and Internet) and accept the rules of the RSNA Intracranial Hemorrhage Detection competition, otherwise its data cannot be added to a notebook.
 2. **Data.** The RSNA data come from the competition. CQ500 is the team's private Kaggle dataset: `reads.csv` at the top and the scans as uncompressed tar archives (`cq500_part_aa.tardata` and on) holding one zip per scan; notebook 02 reads them in place. BHX is `2_Extrapolation_to_All_Series.csv` from PhysioNet (version 1.1), uploaded as a private dataset (optional, used by 05).
 3. **Run in order**, each with Save Version, Save & Run All, and each earlier output added as an input (Add Input, Notebook Output): 02 (CPU), 03 (GPU T4 x2), 03b (CPU), 04 (CPU), 05 (GPU T4), 06 (GPU T4 x2, with the model Gemma 4 added as an input), 06b (GPU T4 x2, Internet on to download the model), 07 (CPU).
-4. **Nothing to change in the code.** Each notebook finds its inputs by file name, keeps its settings in the cell that starts with `# Settings`, and writes `summary.json` with the minutes it used. Every modelling choice (epoch, k, thresholds, calibration) is made on the validation set; the test set and CQ500 are only reported.
+4. **Nothing to change in the code.** Each notebook finds its inputs by file name, keeps its settings in the cell that starts with `# Settings`, and writes `summary.json` with the minutes it used. Every modeling choice (epoch, k, thresholds, calibration) is made on the validation set; the test set and CQ500 are only reported.
 5. **Keep everything private.** The RSNA and CQ500 terms do not allow redistributing the data, and the outputs contain images.
 
 ## Tests
