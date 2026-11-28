@@ -53,7 +53,7 @@ class _Inputs(dict):
         return self
 class AutoProcessor:
     @staticmethod
-    def from_pretrained(folder):
+    def from_pretrained(folder, **kwargs):
         assert Path(folder).name == Path(MODELS[0]).name  # a Kaggle model folder (06) or a Hugging Face id (06b)
         return AutoProcessor()
     def apply_chat_template(self, messages, **kwargs):
