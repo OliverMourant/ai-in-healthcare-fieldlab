@@ -11,8 +11,8 @@ Measured compute of the final Kaggle runs behind the thesis results, read from t
 | 05 Explainability | GPU T4 x2 | 2.8 | figures 0.8 |
 | 06 LLM benchmark, Gemma 4 E4B (run of 11 November 2026) | GPU T4 x2 | 448.1 | 2,898 answers in 445.5: 5.5 seconds per zero-shot answer, 12.9 per few-shot answer |
 | 06b LLM benchmark, Qwen3-VL-8B-Instruct (run of 23 November 2026) | GPU T4 x2 | 334.8 | 483 zero-shot answers in 332.5: 41.0 seconds per answer |
-| 07 Queue simulation (run of 13 November 2026) | CPU, 4 CPUs | 8.9 | scenario grid 4.4, accuracy map 2.3, occupancy map 0.7 |
+| 07 Queue simulation, with 06b (run of 29 November 2026) | CPU, 4 CPUs | 9.1 | scenario grid 4.3, accuracy map 2.7, occupancy map 0.6 |
 
 **The CNN.** Training takes 72.1 of the 80.0 minutes of notebook 03. Once trained, the CNN reads one exam in 0.165 seconds on the same GPUs, including image loading, against 5.5 to 41.0 seconds per answer for the two LLMs on the CQ500 exams.
 
-**Other runs of notebook 04.** The baseline above is version 12 of the Kaggle notebook `thesis-04-simple-baseline`. With the code of the branch `fernanda/04-brain-mask` (not yet on main), which reads the slices faster, the same baseline took 10.4 minutes (version 13, identical prediction files), and its histogram and gradient boosting variant 9.8 minutes (version 14, the latest).
+**Other runs of notebook 04.** The baseline above is version 12 of the Kaggle notebook `thesis-04-simple-baseline`. With the code of the branch `fernanda/04-brain-mask` (not yet on main), which reads the slices faster, the same baseline took 10.4 minutes (version 13, identical prediction files), and its histogram and gradient boosting variant 9.8 minutes (version 14). Version 15, run on 28 November 2026 with the code of main, reproduces the prediction files of version 12 byte for byte in 51.8 minutes; it is the latest version, so it is the one notebook 07 attaches.
