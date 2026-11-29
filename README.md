@@ -86,8 +86,8 @@ A new setting or notebook only needs a line in the smoke test if the default val
 
 ## Status
 
-On 26 November 2026 (submission on 8 December 2026):
+On 29 November 2026 (submission on 8 December 2026):
 
 - Every analysis notebook has a final Kaggle run behind the thesis results; the minutes and hardware of each are in `reports/cnn_compute_notes.md`.
 - Every notebook runs end to end on synthetic data on every push and pull request (`tests/smoke_test.py`).
-- Not yet on main: the histogram and gradient boosting switches of notebook 04 (branch `fernanda/04-brain-mask`). Their run (version 14 of the Kaggle notebook `thesis-04-simple-baseline`) is the latest version of 04 on Kaggle, so to reproduce 07 attach version 12 of 04, the baseline reported in the thesis (version 13 gives the same prediction files).
+- Not yet on main: the histogram and gradient boosting switches of notebook 04 (branch `fernanda/04-brain-mask`). Their run is version 14 of the Kaggle notebook `thesis-04-simple-baseline`. Version 15, the latest, runs the code of main again and reproduces the baseline reported in the thesis (version 12), so notebook 07 attaches the right one. Kaggle always attaches the latest version of a notebook, so a new run of 04 with other settings would change the baseline in 07.
