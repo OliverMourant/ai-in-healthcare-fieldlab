@@ -7,12 +7,13 @@ Measured compute of the final Kaggle runs behind the thesis results, read from t
 | 02 Data preparation | CPU, 4 CPUs | 65.2 | read the DICOM headers 27.2, convert the RSNA slices 28.6 (121 slices per second), prepare CQ500 9.4 |
 | 03 Train and evaluate (CNN) | GPU T4 x2 | 80.0 | training 72.1: 5 epochs of 12.6 minutes on 144,816 training slices (197 images per second), peak GPU memory 2.3 GB |
 | 03b Local recalibration | CPU | 0.5 | from the Kaggle log (03b writes no `summary.json`) |
-| 04 Simple baseline | CPU, 4 CPUs | 78.5 | slice values 77.9, model fit 0.1 |
+| 04 Simple baseline (version 13) | CPU, 4 CPUs | 10.4 | mostly reading the slices |
+| 04b Histogram baseline (version 14) | CPU, 4 CPUs | 9.8 | slice values 9.1, model fit 0.1 |
 | 05 Explainability | GPU T4 x2 | 2.8 | figures 0.8 |
-| 06 LLM benchmark, Gemma 4 E4B (run of 11 November 2026) | GPU T4 x2 | 448.1 | 2,898 answers in 445.5: 5.5 seconds per zero-shot answer, 12.9 per few-shot answer |
+| 06 LLM benchmark, Gemma 4 E4B (run of 11 November 2026) | GPU T4 x2 | 448.1 | 2,898 answers in 445.5: 5.4 seconds per zero-shot answer, 12.9 per few-shot answer |
 | 06b LLM benchmark, Qwen3-VL-8B-Instruct (run of 23 November 2026) | GPU T4 x2 | 334.8 | 483 zero-shot answers in 332.5: 41.0 seconds per answer |
-| 07 Queue simulation, with 06b (run of 29 November 2026) | CPU, 4 CPUs | 9.1 | scenario grid 4.3, accuracy map 2.7, occupancy map 0.6 |
+| 07 Queue simulation, with 04b, 06 and 06b (run of 26 November 2026) | CPU, 4 CPUs | 10.3 | scenario grid 4.8, accuracy map 3.2, occupancy map 0.7 |
 
-**The CNN.** Training takes 72.1 of the 80.0 minutes of notebook 03. Once trained, the CNN reads one exam in 0.165 seconds on the same GPUs, including image loading, against 5.5 to 41.0 seconds per answer for the two LLMs on the CQ500 exams.
+**The CNN.** Training takes 72.1 of the 80.0 minutes of notebook 03. Once trained, the CNN reads one exam in 0.165 seconds on the same GPUs, including image loading, against 5.4 to 41.0 seconds per answer for the two LLMs on the CQ500 exams.
 
-**Other runs of notebook 04.** The baseline above is version 12 of the Kaggle notebook `thesis-04-simple-baseline`. With the code of the branch `fernanda/04-brain-mask` (not yet on main), which reads the slices faster, the same baseline took 10.4 minutes (version 13, identical prediction files), and its histogram and gradient boosting variant 9.8 minutes (version 14). Version 15, run on 28 November 2026 with the code of main, reproduces the prediction files of version 12 byte for byte in 51.8 minutes; it is the latest version, so it is the one notebook 07 attaches.
+**Runs of notebooks 04 and 04b.** Both are versions of the Kaggle notebook `thesis-04-simple-baseline`: version 13 is the density rule of 04 and version 14 the histogram model of 04b, which notebook 07 reads. An earlier version of the code, which reads the slices more slowly, gives the same density-rule predictions in 78.5 minutes (version 12) and 51.8 minutes (version 15). Kaggle attaches the latest version of a notebook, so a new run of 07 needs the output of 04b to be the latest one.
