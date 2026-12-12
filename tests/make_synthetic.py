@@ -178,7 +178,7 @@ def make_cq500(root: Path, bhx: Path, n=16):
                         with warnings.catch_warnings():
                             warnings.simplefilter("ignore")
                             scan.writestr(member, dicom.getvalue())
-                    if pos:  # BHX-like box around the bleed (centre 50, 50, radius 8), in the slice's own pixels
+                    if pos:  # BHX-like box around the bleed (center 50, 50, radius 8), in the slice's own pixels
                         side = float(rng.uniform(12, 22))  # boxes of different sizes, as in the real file
                         boxes.append({"SOPInstanceUID": sop, "SeriesInstanceUID": suid, "StudyInstanceUID": study,
                                       "data": str({"x": 50 - side / 2, "y": 50 - side / 2, "width": side, "height": side}),

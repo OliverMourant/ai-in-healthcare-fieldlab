@@ -9,11 +9,11 @@ check on 02: every CQ500 exam is either prepared or listed as skipped with its r
 
 - 03 and 04 also run once with their optional switches on (2.5D input and test-time augmentation;
   the brain mask settings), when the notebook has them.
-- 03b runs when it exists.
+- 03b runs when it exists. 04b runs once, and 07 reads its output.
 - 05 runs once without and once with the BHX boxes.
 - 06 gets a stub model (no download) that returns JSON answers, one malformed answer and one failed
-  call, and runs a second time to resume from the first.
-- 07 runs a small grid with few replications.
+  call, and runs a second time to resume from the first. 06b gets the same stub, once.
+- 07 runs a small grid with few replications, reading the outputs of 06 and 06b.
 
 GitHub runs this on every push and pull request (.github/workflows/lint.yml).
 Needs: pip install -r requirements.txt nbconvert ipykernel
@@ -53,8 +53,8 @@ class _Inputs(dict):
         return self
 class AutoProcessor:
     @staticmethod
-    def from_pretrained(folder):
-        assert Path(folder).name == MODELS[0]
+    def from_pretrained(folder, **kwargs):
+        assert Path(folder).name == Path(MODELS[0]).name  # a Kaggle model folder (06) or a Hugging Face id (06b)
         return AutoProcessor()
     def apply_chat_template(self, messages, **kwargs):
         kinds = [part["type"] for part in messages[0]["content"]]
@@ -169,6 +169,7 @@ OUT = Path(r"{(tmp / 'baseline_switches').as_posix()}")""",
             tmp,
             "04_simple_baseline_switches.ipynb",
         )
+    run("04b_histogram_baseline.ipynb", baseline + f'\nOUT = Path(r"{(tmp / "baseline_histogram").as_posix()}")', tmp)
     explain = f"""BACKBONE = "resnet18"
 N_PER_GROUP = 2
 N_BOOTSTRAP = 100
@@ -212,6 +213,19 @@ OUT = Path(r"{(tmp / out).as_posix()}")"""
             f"06_llm_benchmark_{name}.ipynb",
         )
     run(
+        "06b_qwen_benchmark.ipynb",
+        f"""N_EXAMS = 1000  # all synthetic exams
+N_BOOTSTRAP = 100
+EXAMPLE_TYPES, N_NEGATIVE_EXAMPLES = ["intraparenchymal"], 3  # synthetic CQ500 labels
+INPUT_ROOT = Path(r"{(tmp / 'fake_models').as_posix()}")
+RSNA = {rsna}
+CQ500 = {cq500}
+MODEL = Path(r"{model}")
+OUT = Path(r"{(tmp / 'llm_qwen').as_posix()}")"""
+        + STUB_MODEL,
+        tmp,
+    )
+    run(
         "07_queue_simulation.ipynb",
         f"""EXAMS_PER_DAY = [86]
 STAFFING = [(1, 1), (2, 1)]
@@ -220,8 +234,8 @@ SIM_DAYS, WARMUP_DAYS, COOLDOWN_DAYS, REPLICATIONS = 4, 1, 1, 3
 OCCUPANCY = [0.5, 0.9]
 ERLANG_DAYS, ERLANG_REPLICATIONS = 40, 10
 CNN = Path(r"{model}")
-BASELINE = Path(r"{(tmp / 'baseline').as_posix()}")
-LLM = Path(r"{(tmp / 'llm').as_posix()}")
+BASELINE = Path(r"{(tmp / 'baseline_histogram').as_posix()}")
+LLMS = [Path(r"{(tmp / 'llm').as_posix()}"), Path(r"{(tmp / 'llm_qwen').as_posix()}")]
 OUT = Path(r"{(tmp / 'simulation').as_posix()}")""",
         tmp,
     )
