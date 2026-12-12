@@ -71,6 +71,24 @@ Run in order; all settings are in the code cell that starts with `# Settings`. O
 
 Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use). CQ500: Chilamkurthy et al. 2018. BHX: Reis et al. 2020, PhysioNet (CC BY-SA 4.0).
 
+## Kaggle runs behind the thesis
+
+Each notebook in `notebooks/` holds the outputs of the Kaggle version below. A Kaggle link without a version opens the latest version, which for notebooks 04 and 07 is a later run that the thesis does not use, so the links point to the exact version.
+
+| Notebook | Kaggle notebook | Version | Run |
+|---|---|---|---|
+| `02_data_preparation` | [miguelteixeira1235/thesis-02-data-preparation](https://www.kaggle.com/code/miguelteixeira1235/thesis-02-data-preparation?scriptVersionId=367826387) | 7 | 9 November 2026 |
+| `03_train_and_evaluate` | [miguelteixeira1235/thesis-03-train-and-evaluate](https://www.kaggle.com/code/miguelteixeira1235/thesis-03-train-and-evaluate?scriptVersionId=367919651) | 2 | 10 November 2026 |
+| `03b_local_recalibration` | [miguelteixeira1235/thesis-03b-local-recalibration](https://www.kaggle.com/code/miguelteixeira1235/thesis-03b-local-recalibration?scriptVersionId=368472738) | 1 | 11 November 2026 |
+| `04_simple_baseline` | [miguelteixeira1235/thesis-04-simple-baseline](https://www.kaggle.com/code/miguelteixeira1235/thesis-04-simple-baseline?scriptVersionId=371492892) | 13 | 19 November 2026 |
+| `04b_histogram_baseline` | [miguelteixeira1235/thesis-04-simple-baseline](https://www.kaggle.com/code/miguelteixeira1235/thesis-04-simple-baseline?scriptVersionId=371504291) | 14 | 19 November 2026 |
+| `05_explainability` | [miguelteixeira1235/thesis-05-explainability](https://www.kaggle.com/code/miguelteixeira1235/thesis-05-explainability?scriptVersionId=368475321) | 2 | 11 November 2026 |
+| `06_llm_benchmark` | [miguelteixeira1235/thesis-06-llm-benchmark](https://www.kaggle.com/code/miguelteixeira1235/thesis-06-llm-benchmark?scriptVersionId=368476556) | 2 | 11 November 2026 |
+| `06b_qwen_benchmark` | [nickhammerschmid/thesis-06b-qwen-benchmark](https://www.kaggle.com/code/nickhammerschmid/thesis-06b-qwen-benchmark?scriptVersionId=372764548) | 4 | 23 November 2026 |
+| `07_queue_simulation` | [miguelteixeira1235/thesis-07-queue-simulation](https://www.kaggle.com/code/miguelteixeira1235/thesis-07-queue-simulation?scriptVersionId=374492047) | 6 | 26 November 2026 |
+
+Notebooks 04 and 04b are two versions of the same Kaggle notebook: version 13 runs the density rule and version 14 the histogram model. Notebook 01 (exploratory analysis) ran in Oliver Mourant's Kaggle account. The Kaggle notebooks are private, because their outputs contain the converted RSNA and CQ500 images; they read the RSNA competition data, the team's private CQ500 dataset (`nickhammerschmid/cq500-ct-head`) and the BHX boxes (`miguelteixeira1235/bhx-brain-bounding-box`).
+
 ## How to reproduce the results
 
 1. **Kaggle account.** Verify the phone number (needed for GPU and Internet) and accept the rules of the RSNA Intracranial Hemorrhage Detection competition, otherwise its data cannot be added to a notebook.
