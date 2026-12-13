@@ -69,7 +69,11 @@ Run in order; all settings are in the code cell that starts with `# Settings`. O
 | `06b_qwen_benchmark.ipynb` | GPU T4 x2, Internet on, inputs = outputs of 02 and 03 | Notebook 06 with a second open-weight model, Qwen3-VL-8B-Instruct (downloaded from Hugging Face, revision `0c351dd`), on the same 483 CQ500 exams with the same prompt and measures; zero-shot only, one run per exam with greedy decoding. The run of 23 November 2026 took 5.6 hours (41 seconds per answer). | the files of 06, in `/kaggle/working/llm` |
 | `07_queue_simulation.ipynb` | CPU, inputs = outputs of 03 and 04b (optionally 06 and 06b) | SimPy simulation of the emergency head CT reading queue, first come first served against flag-first for each model and two literature reference tools; scenario grid over volume, staffing and prevalence; Erlang C check; minutes gained and lost per 1,000 scans | `confusion_matrices.csv` (counts, accuracy and balanced accuracy of every model's main flag), `scenario_results.csv`, `cost_benefit.csv`, `parameters.csv` with sources, figures, `summary.json` |
 
-Data: RSNA Brain CT Hemorrhage Dataset, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use). CQ500: Chilamkurthy et al. 2018. BHX: Reis et al. 2020, PhysioNet (CC BY-SA 4.0).
+Data:
+
+- **RSNA Brain CT Hemorrhage Dataset**, Copyright RSNA, 2019 (Flanders et al. 2020; non-commercial use): the [RSNA Intracranial Hemorrhage Detection](https://www.kaggle.com/competitions/rsna-intracranial-hemorrhage-detection) competition on Kaggle.
+- **CQ500** (Chilamkurthy et al. 2018; CC BY-NC-SA 4.0): scans and radiologists' reads from [headctstudy.qure.ai/dataset](http://headctstudy.qure.ai/dataset). The notebooks read a private Kaggle copy of it.
+- **BHX** (Reis et al. 2020; CC BY-SA 4.0): [Brain Hemorrhage Extended, version 1.1](https://physionet.org/content/bhx-brain-bounding-box/1.1/) on PhysioNet. Notebook 05 reads a private Kaggle copy of file 2.
 
 ## Kaggle runs behind the thesis
 
