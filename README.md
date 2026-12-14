@@ -1,6 +1,6 @@
 # AI in Healthcare: Field Lab Thesis (Nova SBE)
 
-Team project for the Nova SBE Business Analytics Field Lab (September to December 2026), supervised by Prof. Yufei Shen. The thesis asks when AI triage of head CT gets patients with a brain bleed diagnosed sooner (RQ1), and what it costs the other patients waiting in the same queue (RQ2).
+Code behind the thesis *Artificial Intelligence Triage for Intracranial Hemorrhage: When It Saves Time and Who Pays for It* (Ana Rita Rodrigues dos Reis, Fernanda Solms-Rödelheim und Assenheim, Miguel Cardoso Teixeira, Nick Christopher Hammerschmid and Oliver William Alexander Mourant). Team project for the Nova SBE Business Analytics Field Lab (September to December 2026), supervised by Prof. Yufei Shen. The thesis asks when AI triage of head CT gets patients with a brain bleed diagnosed sooner (RQ1), and what it costs the other patients waiting in the same queue (RQ2).
 
 ## Main results
 
@@ -32,6 +32,8 @@ The notebooks hold the outputs of the final Kaggle runs, and 02 to 07 open with 
 │   ├── 06b_qwen_benchmark.ipynb     # a second open LLM, Qwen3-VL, on the same exams
 │   └── 07_queue_simulation.ipynb    # reading-queue simulation and cost-benefit
 ├── reports/            # figures, exported EDA summaries, writeups
+├── results/
+│   └── 04_ablation/    # variants B2 to B5 of the density rule (thesis Appendix D)
 ├── presentation/       # final video/slides deliverable
 ├── tests/              # notebooks 02 to 07 run on synthetic data (see Tests)
 ├── .github/workflows/  # lint and the notebook test on every push and pull request
@@ -98,7 +100,7 @@ Notebooks 04 and 04b are two versions of the same Kaggle notebook: version 13 ru
 1. **Kaggle account.** Verify the phone number (needed for GPU and Internet) and accept the rules of the RSNA Intracranial Hemorrhage Detection competition, otherwise its data cannot be added to a notebook.
 2. **Data.** The RSNA data come from the competition. CQ500 is the team's private Kaggle dataset: `reads.csv` at the top and the scans as uncompressed tar archives (`cq500_part_aa.tardata` and on) holding one zip per scan; notebook 02 reads them in place. BHX is `2_Extrapolation_to_All_Series.csv` from PhysioNet (version 1.1), uploaded as a private dataset (optional, used by 05).
 3. **Run in order**, each with Save Version, Save & Run All, and each earlier output added as an input (Add Input, Notebook Output): 02 (CPU), 03 (GPU T4 x2), 03b (CPU), 04 (CPU), 04b (CPU), 05 (GPU T4), 06 (GPU T4 x2, with the model Gemma 4 added as an input), 06b (GPU T4 x2, Internet on to download the model), 07 (CPU).
-4. **Nothing to change in the code.** Each notebook finds its inputs by file name, keeps its settings in the cell that starts with `# Settings`, and writes `summary.json` with the minutes it used. Every modeling choice (epoch, k, thresholds, calibration) is made on the validation set; the test set and CQ500 are only reported.
+4. **Nothing to change in the code.** Each notebook finds its inputs by file name, keeps its settings in the cell that starts with `# Settings`, and writes `summary.json` with the minutes it used. Every modeling choice (epoch, k, thresholds, calibration) is made on the validation set. The CNN variants of Appendix A were also compared on the test sets, but none was adopted, so the reported results do not depend on that comparison.
 5. **Keep everything private.** The RSNA and CQ500 terms do not allow redistributing the data, and the outputs contain images.
 
 ## Tests
